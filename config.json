@@ -1,0 +1,182 @@
+{
+  "country": "IN",
+  "language": "en-IN",
+  "category": "mattress",
+  "timeframe": "today 3-m",
+  "max_variants": 6,
+  "request_timeout": 10,
+  "request_delay": 1.5,
+  "max_retries": 2,
+  "simulation_runs": 10000,
+  "random_seed": 42,
+  "stability_threshold": 0.5,
+  "semantic_matching": {
+    "enabled": false,
+    "model": "all-MiniLM-L6-v2",
+    "threshold": 0.65
+  },
+  "matching": {
+    "minimum_score": 0.45,
+    "ambiguity_margin": 0.05,
+    "deduplication_threshold": 0.85
+  },
+  "brands": [
+    "wakefit",
+    "sleepwell",
+    "duroflex",
+    "sleepycat",
+    "the sleep company",
+    "kurlon"
+  ],
+  "category_terms": [
+    "mattress",
+    "mattresses"
+  ],
+  "excluded_patterns": [
+    "\\breddit\\b",
+    "\\bquora\\b",
+    "\\byoutube\\b",
+    "\\buk\\b",
+    "\\busa\\b",
+    "\\bsingapore\\b",
+    "\\bcanada\\b",
+    "\\baustralia\\b",
+    "\\bpillows?\\b",
+    "\\bsofas?\\b",
+    "\\bbedsheets?\\b",
+    "\\bbed frames?\\b",
+    "\\bcompany\\b",
+    "\\bjobs?\\b",
+    "\\bcareers?\\b",
+    "\\bcustomer care\\b",
+    "\\bcontact number\\b",
+    "\\bshare price\\b"
+  ],
+  "intent_patterns": {
+    "comparison": {
+      "patterns": [
+        "\\bvs\\b",
+        "\\bversus\\b",
+        "\\bbetter than\\b",
+        "\\bcompare\\b",
+        "\\bcomparison\\b"
+      ],
+      "priority": 4
+    },
+    "budget": {
+      "patterns": [
+        "\\bunder\\b",
+        "\\bbelow\\b",
+        "\\bbudget\\b",
+        "\\baffordable\\b",
+        "\\bless than\\b",
+        "\\bwithin\\b"
+      ],
+      "priority": 3
+    },
+    "health": {
+      "patterns": [
+        "\\bback pain\\b",
+        "\\borthopedic\\b",
+        "\\borthopaedic\\b",
+        "\\bspine\\b",
+        "\\bbody pain\\b"
+      ],
+      "priority": 3
+    },
+    "general": {
+      "patterns": [
+        "\\bbest\\b",
+        "\\btop\\b",
+        "\\brecommend\\b",
+        "\\bgood\\b",
+        "\\bshould i buy\\b"
+      ],
+      "priority": 1
+    }
+  },
+  "stopwords": [
+    "which",
+    "what",
+    "who",
+    "how",
+    "is",
+    "are",
+    "the",
+    "a",
+    "an",
+    "should",
+    "would",
+    "could",
+    "can",
+    "i",
+    "me",
+    "my",
+    "do",
+    "does",
+    "did",
+    "please",
+    "buy",
+    "purchase"
+  ],
+  "phrase_replacements": {
+    "better than": "vs",
+    "versus": "vs",
+    "good for": "for",
+    "less than": "under",
+    "below": "under",
+    "orthopaedic": "orthopedic",
+    "mattresses": "mattress"
+  },
+  "source_weights": {
+    "autocomplete": 0.1,
+    "trends": 0.4,
+    "keyword_volume": 0.5
+  },
+  "source_uncertainty": {
+    "autocomplete": 1.5,
+    "trends": 0.6,
+    "keyword_volume": 0.4
+  },
+  "imputation_uncertainty": 1.5,
+  "weight_variation": 0.5,
+  "funnel": {
+    "monthly_ai_users": {
+      "low": 180000000,
+      "mid": 220000000,
+      "high": 260000000,
+      "source": "CryptoRank report citing Sensor Tower data for January 2026: 180 million monthly ChatGPT users in India. Additional 40M and 80M unique users are modeling assumptions for cross-platform overlap."
+    },
+    "category_shopping_share": {
+      "low": 0.005,
+      "mid": 0.01,
+      "high": 0.02,
+      "source": "Assumption: monthly AI users shopping for the category"
+    },
+    "asking_ai_share": {
+      "low": 0.1,
+      "mid": 0.2,
+      "high": 0.3,
+      "source": "Assumption: category-shopping AI users asking AI for advice"
+    },
+    "intent_coverage": {
+      "low": 0.2,
+      "mid": 0.4,
+      "high": 0.6,
+      "source": "Assumption: advice seekers whose primary intent belongs to the supplied question set"
+    }
+  },
+  "source_references": {
+    "ai_population": "https://cryptorank.io/news/feed/efc03-india-ai-boom-revenue-users",
+    "ai_population_verification": "Identified through AI-assisted search. Original article and measurement scope not independently verified.",
+    "autocomplete": "https://support.google.com/websearch/answer/7368877",
+    "trends": "https://support.google.com/trends/answer/4365533",
+    "keyword_volume": "Optional India-specific monthly keyword volume CSV",
+    "weights": "Assumption: heuristic proxy reliability weights",
+    "uncertainty": "Assumption: uncalibrated sensitivity parameters",
+    "imputation": "Missing Trends shares are modeled between the lowest and median observed normalized Trends shares. Other missing proxy values use alternative proxy ratios or observed means.",
+    "search_to_ai_transfer": "Assumption: relative web search demand approximates relative AI question demand",
+    "unique_askers": "Assumption: one primary intent per unique person",
+    "simulation": "Assumption: independent triangular funnel distributions and lognormal share perturbations"
+  }
+}
